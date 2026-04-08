@@ -4,6 +4,7 @@ import com.cguzman.springboot_project_clinica.dtos.DoctorDto;
 import com.cguzman.springboot_project_clinica.entities.Doctor;
 import com.cguzman.springboot_project_clinica.entities.Specialty;
 import com.cguzman.springboot_project_clinica.enums.States;
+import com.cguzman.springboot_project_clinica.repositories.AppointmentRepository;
 import com.cguzman.springboot_project_clinica.repositories.DoctorRepository;
 import com.cguzman.springboot_project_clinica.repositories.SpecialtyRepository;
 import org.jspecify.annotations.Nullable;
@@ -23,6 +24,9 @@ public class DoctorService {
 
     @Autowired
     private SpecialtyRepository specialtyRepository;
+
+    @Autowired
+    private AppointmentRepository appointmentRepository;
 
     @Transactional(readOnly = true)
     public @Nullable List<DoctorDto> findAll() {
@@ -117,12 +121,12 @@ public class DoctorService {
     @Transactional(readOnly = true)
     public @Nullable Map<String, Integer> cantidadCitas(Long id) {
         Doctor doctor = doctorRepository.findById(id).orElseThrow();
-        return Map.of("Total",doctorRepository.cantidadCitas(doctor));
+        return Map.of("Total",appointmentRepository.cantidadCitas(doctor));
     }
 
     @Transactional(readOnly = true)
     public @Nullable Map<String, Integer> cantidadCitasPorEstado(Long id, States state) {
         Doctor doctor = doctorRepository.findById(id).orElseThrow();
-        return Map.of("Total",doctorRepository.cantidadCitasPorEstado(doctor, state));
+        return Map.of("Total",appointmentRepository.cantidadCitasPorEstado(doctor, state));
     }
 }

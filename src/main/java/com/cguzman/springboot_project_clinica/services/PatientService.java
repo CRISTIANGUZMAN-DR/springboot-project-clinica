@@ -15,14 +15,9 @@ import java.util.List;
 
 @Service
 public class PatientService {
-    @Autowired
-    private AppointmentRepository appointmentRepository;
 
     @Autowired
     private PatientRepository patientRepository;
-
-    @Autowired
-    private DoctorRepository doctorRepository;
 
     @Transactional(readOnly = true)
     public @Nullable List<PatientDto> findAll() {

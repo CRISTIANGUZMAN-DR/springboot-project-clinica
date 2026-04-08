@@ -2,8 +2,6 @@ package com.cguzman.springboot_project_clinica.dtos;
 
 import com.cguzman.springboot_project_clinica.enums.Gender;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;

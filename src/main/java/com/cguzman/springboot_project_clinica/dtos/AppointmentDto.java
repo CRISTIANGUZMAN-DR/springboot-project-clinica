@@ -1,11 +1,7 @@
 package com.cguzman.springboot_project_clinica.dtos;
 
-import com.cguzman.springboot_project_clinica.entities.Doctor;
-import com.cguzman.springboot_project_clinica.entities.Patient;
 import com.cguzman.springboot_project_clinica.enums.States;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;

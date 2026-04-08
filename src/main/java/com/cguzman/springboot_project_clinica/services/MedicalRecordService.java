@@ -73,7 +73,8 @@ public class MedicalRecordService {
 
     @Transactional(readOnly = true)
     public @Nullable Map<String,Double> costForPatientId(Long idPatient) {
-        return Map.of("total", medicalRecordRepository.costForPatientId(idPatient));
+        Double total = medicalRecordRepository.costForPatientId(idPatient);
+        return Map.of("total", total != null ? total : 0D);
     }
 
     @Transactional

@@ -15,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -87,6 +86,7 @@ public class AppointmentService {
         return appointmentDtos;
     }
 
+    @Transactional(readOnly = true)
     public @Nullable List<AppointmentDto> findByPatientAndDateBetween(Long idPatient, LocalDate start, LocalDate end) {
         LocalDateTime startDb = start.atStartOfDay();
         LocalDateTime endDb = end.atTime(23,59,59);

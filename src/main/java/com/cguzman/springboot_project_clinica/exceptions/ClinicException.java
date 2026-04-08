@@ -30,7 +30,7 @@ public class ClinicException {
         error.setCode(HttpStatus.CONFLICT.value());
         error.setError("Ya existe un registro con ese valor");
         error.setMessage(e.getMessage());
-        return ResponseEntity.internalServerError().body(error);
+        return ResponseEntity.status(HttpStatus.CONFLICT.value()).body(error);
     }
 
     @ExceptionHandler(NoResourceFoundException.class)

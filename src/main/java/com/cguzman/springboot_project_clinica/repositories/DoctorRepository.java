@@ -12,9 +12,5 @@ public interface DoctorRepository extends CrudRepository<Doctor, Long> {
     List<Doctor> findByNameContaining(String name);
     List<Doctor> findByAvailable(Boolean available);
 
-    @Query("select count(a) from Appointment a where a.doctor = ?1")
-    Integer cantidadCitas(Doctor doctor);
 
-    @Query("select count(a) from Appointment a where a.doctor = ?1 and a.state = ?2")
-    Integer cantidadCitasPorEstado(Doctor doctor, States state);
 }
