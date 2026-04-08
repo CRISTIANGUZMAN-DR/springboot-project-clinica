@@ -1,0 +1,52 @@
+Requisitos funcionales sistema Clinica
+
+Requerimientos funcionales:
+Doctors:
+
+CRUD completo - CHECK
+Buscar médicos por especialidad - CHECK
+Buscar médicos por nombre (containing) - CHECK
+Listar médicos disponibles (active = true) - CHECK
+
+Patients:
+
+CRUD completo - CHECK
+Buscar por email - NO IMPLEMENTADO
+Buscar por nombre (containing) -CHECK
+Activar/desactivar paciente (PATCH) -CHECK
+
+Appointments:
+
+Crear cita (con doctorId y patientId) - CHECK 
+Listar citas por médico - CHECK
+Listar citas por paciente - CHECK
+Cambiar estado de la cita: SCHEDULED, COMPLETED, CANCELLED (PATCH) - CHECK
+Listar citas por estado - CHECK
+
+MedicalRecord:
+
+Crear consulta asociada a una cita - CHECK
+Al crear la consulta, la cita debe cambiar automáticamente a COMPLETED - CHECK
+Buscar historial de consultas por paciente
+Calcular costo total de consultas de un paciente
+
+
+Consultas JPQL:
+
+// 1. Médicos por especialidad
+// 2. Citas de un paciente en un rango de fechas
+// 3. Costo total de consultas de un paciente
+// 4. Cantidad de citas por médico (para estadísticas)
+// 5. Consultas de un paciente ordenadas por fecha descendente
+
+
+Adicionales:
+
+1. Cuando crees un MedicalRecord, el service debe verificar:
+que la cita existe - CHECK 
+que no tiene ya una consulta registrada - CHECK
+y cambiar el estado a COMPLETED — CHECK
+2. Que no se pueda crear una cita si el médico está inactivo - CHECK
+3. Que no se pueda crear una cita si el pacienta esta inactivo - CHECK
+3. Que no se pueda crear una consulta si la cita está CANCELLED - CHECK
+4. Endpoint de estadísticas: total de citas por estado para un médico
